@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taxdoo — Buchhaltung in Echtzeit für E-Commerce</title>
+  <meta name="description" content="Taxdoo erfasst jeden Verkauf, jede Gebühr und jede Zahlung aus Shopify, Amazon & Co. – und macht daraus das vollständige Bild deiner Finanzen. Täglich frisch in DATEV.">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="page" data-theme="dark">
+  <div class="noise" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a class="nav-logo" href="#top" aria-label="Taxdoo – Startseite">
+      taxdoo<span class="logo-dot">.</span>
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <a href="#problem">Problem</a>
+      <a href="#loesung">Lösung</a>
+      <a href="#features">Features</a>
+      <a href="#stimmen">Stimmen</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-login" href="#">Login</a>
+      <a class="btn btn-primary btn-sm" href="#preise" data-magnetic>Produkttour starten</a>
+      <button class="nav-burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu-overlay">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile-Menü -->
+  <div class="menu-overlay" id="menu-overlay" aria-hidden="true">
+    <nav class="menu-links" aria-label="Mobile Navigation">
+      <a href="#problem"><span class="menu-num">01</span> Problem</a>
+      <a href="#loesung"><span class="menu-num">02</span> Lösung</a>
+      <a href="#features"><span class="menu-num">03</span> Features</a>
+      <a href="#stimmen"><span class="menu-num">04</span> Stimmen</a>
+      <a href="#faq"><span class="menu-num">05</span> FAQ</a>
+    </nav>
+    <div class="menu-footer">
+      <a class="btn btn-primary" href="#preise">Produkttour starten</a>
+      <p class="menu-contact">+49 40 369 4737-0 · hallo@taxdoo.com</p>
+    </div>
+  </div>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" data-theme="dark">
+      <canvas id="flow" aria-hidden="true"></canvas>
+      <div class="hero-inner container">
+        <div class="hero-copy">
+          <p class="eyebrow" data-reveal>
+            <span class="pulse" aria-hidden="true"></span>
+            Echtzeit-Buchhaltung für E-Commerce
+          </p>
+          <h1 class="hero-title">
+            <span class="h-mask"><span class="h-line">Deine Buchhaltung</span></span>
+            <span class="h-mask"><span class="h-line">ist <span class="strike">30 Tage</span> alt.</span></span>
+            <span class="h-mask"><span class="h-line accent">Unsere läuft in Echtzeit.</span></span>
+          </h1>
+          <p class="hero-sub" data-reveal>
+            Taxdoo erfasst jeden Verkauf, jede Gebühr und jede Zahlung aus Shopify,
+            Amazon&nbsp;&amp;&nbsp;Co. – und macht daraus das vollständige Bild deiner Finanzen.
+            Täglich frisch in DATEV. <strong>Effizienz durch KI, Verantwortung durch Experten.</strong>
+          </p>
+          <div class="hero-ctas" data-reveal>
+            <a class="btn btn-primary" href="#preise" data-magnetic>Produkttour starten <span class="btn-arrow">→</span></a>
+            <a class="btn btn-ghost" href="#loesung" data-magnetic>So funktioniert's</a>
+          </div>
+          <p class="hero-trust mono" data-reveal>1.000+ Händler &nbsp;·&nbsp; 50+ Schnittstellen &nbsp;·&nbsp; GoBD-konform</p>
+        </div>
+
+        <aside class="ledger" aria-label="Live-Buchungen (Demo)" data-reveal>
+          <div class="ledger-head">
+            <span class="ledger-live mono"><span class="pulse pulse-live" aria-hidden="true"></span>LIVE</span>
+            <span class="ledger-count mono">Buchungen heute: <strong id="ledger-counter">1.482</strong></span>
+          </div>
+          <ul class="ledger-feed" id="ledger-feed"></ul>
+          <div class="ledger-foot mono">
+            <span>DATEV-Export · heute 06:00</span>
+            <span class="ledger-check">✓</span>
+          </div>
+        </aside>
+      </div>
+      <div class="hero-scrollhint mono" aria-hidden="true">
+        <span>Scroll</span>
+        <span class="scrollhint-line"></span>
+      </div>
+    </section>
+
+    <!-- ============ INTEGRATIONEN ============ -->
+    <section class="integrations" data-theme="dark">
+      <p class="integrations-label mono container" data-reveal>Wir liefern und richten alle Schnittstellen ein —</p>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span class="marquee-item">Shopify</span><span class="marquee-dot">●</span>
+          <span class="marquee-item">Amazon</span><span class="marquee-dot">●</span>
+          <span class="marquee-item">eBay</span><span class="marquee-dot">●</span>
+          <span class="marquee-item">Kaufland</span><span class="marquee-dot">●</span>
+          <span class="marquee-item">JTL&nbsp;WAWI</span><span class="marquee-dot">●</span>
+          <span class="marquee-item">Billbee</span><span class="marquee-dot">●</span>
+          <span class="marquee-item">Afterbuy</span><span class="marquee-dot">●</span>
+          <span class="marquee-item">DATEV</span><span class="marquee-dot">●</span>
+          <!-- Duplikat für nahtlose Schleife -->
+          <span class="marquee-item">Shopify</span><span class="marquee-dot">●</span>
+          <span class="marquee-item">Amazon</span><span class="marquee-dot">●</span>
+          <span class="marquee-item">eBay</span><span class="marquee-dot">●</span>
+          <span class="marquee-item">Kaufland</span><span class="marquee-dot">●</span>
+          <span class="marquee-item">JTL&nbsp;WAWI</span><span class="marquee-dot">●</span>
+          <span class="marquee-item">Billbee</span><span class="marquee-dot">●</span>
+          <span class="marquee-item">Afterbuy</span><span class="marquee-dot">●</span>
+          <span class="marquee-item">DATEV</span><span class="marquee-dot">●</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROBLEM (horizontaler Scroll) ============ -->
+    <section class="problems" id="problem" data-theme="dark">
+      <div class="problems-pin">
+        <div class="sec-head container">
+          <p class="kicker mono" data-reveal><span class="sec-num">01</span> Das Problem</p>
+          <h2 class="sec-title" data-split>Multichannel verkaufen ist großartig. Multichannel-Buchhaltung ist Chaos.</h2>
+        </div>
+        <div class="problems-track" id="problems-track">
+          <article class="problem-card">
+            <span class="problem-num mono">/01</span>
+            <h3>12 Tabs.<br>Jeden Morgen.</h3>
+            <p>Shopify Admin, Seller Central, PayPal, Mollie, Bank. Fünf Wahrheiten, null Überblick – und nichts passt zusammen.</p>
+          </article>
+          <article class="problem-card">
+            <span class="problem-num mono">/02</span>
+            <h3>CSV-<br>Roulette.</h3>
+            <p>Exporte mit unterschiedlichen Formaten, Zeiträumen und Währungen. Viel Spaß beim Zusammenpuzzeln in Excel.</p>
+          </article>
+          <article class="problem-card">
+            <span class="problem-num mono">/03</span>
+            <h3>OSS &amp; EU-<br>Umsatzsteuer.</h3>
+            <p>27 Länder, eigene Schwellenwerte, eigene Fristen. Ein Fehler fällt erst auf, wenn die Prüfung kommt.</p>
+          </article>
+          <article class="problem-card">
+            <span class="problem-num mono">/04</span>
+            <h3>Dein Steuerberater kennt Shopify nicht.</h3>
+            <p>Du erklärst Payouts, er bucht Sammelposten. Am 30. weißt du, was am 1. passiert ist.</p>
+          </article>
+          <article class="problem-card problem-card--last">
+            <h3>Kommt dir<br>bekannt vor?</h3>
+            <p class="mono">Dann scroll weiter ↓</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LÖSUNG (Sticky Steps) ============ -->
+    <section class="solution" id="loesung" data-theme="paper">
+      <div class="container">
+        <div class="sec-head">
+          <p class="kicker mono" data-reveal><span class="sec-num">02</span> Die Lösung</p>
+          <h2 class="sec-title" data-split>Drei Schritte. Dann läuft es einfach.</h2>
+        </div>
+        <div class="steps">
+
+          <article class="step-card" data-step="1">
+            <div class="step-meta">
+              <span class="step-num mono">01</span>
+              <h3>Anschließen</h3>
+              <p>Shop, Marktplätze und Payment-Anbieter in Minuten verbinden. 50+ Schnittstellen, plug&nbsp;&amp;&nbsp;play – und wir richten alles persönlich mit dir ein.</p>
+            </div>
+            <div class="step-visual">
+              <div class="connect-grid" aria-hidden="true">
+                <span class="chip">Shopify <em>✓</em></span>
+                <span class="chip">Amazon <em>✓</em></span>
+                <span class="chip">eBay <em>✓</em></span>
+                <span class="chip">PayPal <em>✓</em></span>
+                <span class="chip">Mollie <em>✓</em></span>
+                <span class="chip chip-more">+45 weitere</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="step-card" data-step="2">
+            <div class="step-meta">
+              <span class="step-num mono">02</span>
+              <h3>Zurücklehnen</h3>
+              <p>Taxdoo konsolidiert jede Transaktion in Echtzeit. Die KI prüft den Steuersatz auf jeder Rechnung und ordnet Zahlungen automatisch den Umsätzen zu.</p>
+            </div>
+            <div class="step-visual">
+              <div class="invoice" aria-hidden="true">
+                <div class="invoice-scan"></div>
+                <div class="invoice-row"><span>Bestellung #58231</span><span>89,90&nbsp;€</span></div>
+                <div class="invoice-row"><span>USt-Satz</span><span class="tag-ok">19&nbsp;% ✓</span></div>
+                <div class="invoice-row"><span>Zahlung</span><span class="tag-ok">zugeordnet ✓</span></div>
+                <div class="invoice-row invoice-row--muted"><span>Geprüft von</span><span>Taxdoo&nbsp;KI</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="step-card" data-step="3">
+            <div class="step-meta">
+              <span class="step-num mono">03</span>
+              <h3>Abgeben</h3>
+              <p>Dein Steuerberater bekommt täglich GoBD-konforme Daten direkt in DATEV. Keine CSVs, keine Rückfragen, kein Monatsende-Marathon.</p>
+            </div>
+            <div class="step-visual">
+              <div class="datev-box" aria-hidden="true">
+                <span class="datev-day mono">Mo ✓</span>
+                <span class="datev-day mono">Di ✓</span>
+                <span class="datev-day mono">Mi ✓</span>
+                <span class="datev-day mono">Do ✓</span>
+                <span class="datev-day mono">Fr ✓</span>
+                <p class="datev-label">DATEV-Export · täglich 06:00</p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES (Bento) ============ -->
+    <section class="bento" id="features" data-theme="paper">
+      <div class="container">
+        <div class="sec-head">
+          <p class="kicker mono" data-reveal><span class="sec-num">03</span> Features</p>
+          <h2 class="sec-title" data-split>Gebaut für Händler. Geliebt von Steuerberatern.</h2>
+        </div>
+        <div class="bento-grid">
+
+          <article class="bento-card bento-card--lg" data-reveal>
+            <div class="bento-body">
+              <h3>Echtzeit-Konsolidierung</h3>
+              <p>Jede Bestellung, Gebühr, Erstattung und Auszahlung – aus allen Kanälen, in einer Ansicht. Multi-Currency inklusive.</p>
+            </div>
+            <svg class="spark" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+              <path class="spark-line" d="M0,95 C40,90 60,60 90,62 C120,64 140,80 170,70 C200,60 215,30 250,35 C285,40 300,55 330,40 C355,28 380,18 400,12" fill="none"/>
+              <circle class="spark-dot" cx="400" cy="12" r="5"/>
+            </svg>
+          </article>
+
+          <article class="bento-card" data-reveal>
+            <h3>KI-Rechnungsprüfung</h3>
+            <p>Die KI prüft den Steuersatz auf jeder einzelnen Rechnung – automatisch, bevor es teuer wird.</p>
+          </article>
+
+          <article class="bento-card" data-reveal>
+            <h3>DATEV. Täglich.</h3>
+            <p>Dein Steuerberater arbeitet mit Daten von heute – nicht vom letzten Monat.</p>
+            <span class="bento-badge mono">Export 06:00 ✓</span>
+          </article>
+
+          <article class="bento-card" data-reveal>
+            <h3>OSS &amp; EU-Umsatzsteuer</h3>
+            <p>Schwellenwerte, Fristen, Meldungen. Ein Dashboard statt 27 Portale.</p>
+            <div class="country-chips" aria-hidden="true">
+              <span>DE</span><span>AT</span><span>FR</span><span>NL</span><span>PL</span><span>IT</span><span>ES</span><span>+20</span>
+            </div>
+          </article>
+
+          <article class="bento-card" data-reveal>
+            <h3>Lohn als Add-on</h3>
+            <p>Dein Team wächst? Lohnbuchhaltung einfach dazubuchen – im selben System.</p>
+          </article>
+
+          <article class="bento-card" data-reveal>
+            <h3>Menschen, keine Tickets</h3>
+            <p>Persönliches Onboarding und echte E-Commerce-Expert:innen. Effizienz durch KI, Verantwortung durch Experten.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ZAHLEN ============ -->
+    <section class="stats" data-theme="dark">
+      <div class="container">
+        <p class="kicker mono" data-reveal><span class="sec-num">04</span> Taxdoo in Zahlen</p>
+        <div class="stats-grid">
+          <div class="stat" data-reveal>
+            <span class="stat-value"><span class="count" data-count="1000">0</span>+</span>
+            <span class="stat-label mono">aktive Händler</span>
+          </div>
+          <div class="stat" data-reveal>
+            <span class="stat-value"><span class="count" data-count="50">0</span>+</span>
+            <span class="stat-label mono">Schnittstellen</span>
+          </div>
+          <div class="stat" data-reveal>
+            <span class="stat-value"><span class="count" data-count="27">0</span></span>
+            <span class="stat-label mono">EU-Länder abgedeckt</span>
+          </div>
+          <div class="stat" data-reveal>
+            <span class="stat-value"><span class="count" data-count="9">0</span>&nbsp;Std.</span>
+            <span class="stat-label mono">weniger StB-Aufwand / Monat</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STIMMEN ============ -->
+    <section class="testimonials" id="stimmen" data-theme="dark">
+      <div class="container">
+        <div class="sec-head">
+          <p class="kicker mono" data-reveal><span class="sec-num">05</span> Stimmen</p>
+          <h2 class="sec-title" data-split>Händler, die wieder verkaufen statt buchen.</h2>
+        </div>
+        <div class="quote-grid">
+          <figure class="quote-card" data-reveal>
+            <blockquote>„Seit dem Wechsel zu Taxdoo laufen unsere Prozesse systematisch und strukturiert.“</blockquote>
+            <figcaption>
+              <span class="quote-name">Adrian Wettig</span>
+              <span class="quote-org mono">SEVORA</span>
+            </figcaption>
+          </figure>
+          <figure class="quote-card quote-card--hl" data-reveal>
+            <blockquote>„9 Stunden monatlicher Aufwand beim Steuerberater – einfach weg.“</blockquote>
+            <figcaption>
+              <span class="quote-name">Denis Kasiorkiewicz</span>
+              <span class="quote-org mono">Blue Outdoors GmbH</span>
+            </figcaption>
+          </figure>
+          <figure class="quote-card" data-reveal>
+            <blockquote>„Endlich ein strukturierter, softwaregestützter Ansatz für unsere Buchhaltung.“</blockquote>
+            <figcaption>
+              <span class="quote-name">Simon Schuetz</span>
+              <span class="quote-org mono">Awesome Maps</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta-band" id="preise" data-theme="lime">
+      <div class="cta-marquee" aria-hidden="true">
+        <div class="cta-marquee-track">
+          <span>Taxdoo and done.&nbsp;✓&nbsp;</span><span>Taxdoo and done.&nbsp;✓&nbsp;</span>
+          <span>Taxdoo and done.&nbsp;✓&nbsp;</span><span>Taxdoo and done.&nbsp;✓&nbsp;</span>
+        </div>
+      </div>
+      <div class="container cta-inner">
+        <h2 class="cta-title" data-split>Bereit für Buchhaltung, die einfach läuft?</h2>
+        <p class="cta-sub" data-reveal>Persönliches Onboarding inklusive. Transparente Preise im Gespräch – ohne Verkaufsdruck.</p>
+        <div class="cta-buttons" data-reveal>
+          <a class="btn btn-dark" href="#" data-magnetic>Produkttour starten <span class="btn-arrow">→</span></a>
+          <a class="btn btn-outline-dark" href="#" data-magnetic>Beratungsgespräch vereinbaren</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq" id="faq" data-theme="paper">
+      <div class="container container--narrow">
+        <div class="sec-head">
+          <p class="kicker mono" data-reveal><span class="sec-num">06</span> FAQ</p>
+          <h2 class="sec-title" data-split>Kurze Fragen, kurze Antworten.</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" data-reveal>
+            <summary>Brauche ich Programmierkenntnisse?<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <div class="faq-body"><p>Nein. Alle Schnittstellen sind plug &amp; play – du verbindest deine Kanäle mit wenigen Klicks, und beim Onboarding richten wir alles gemeinsam mit dir ein.</p></div>
+          </details>
+          <details class="faq-item" data-reveal>
+            <summary>Welche Software oder Hardware brauche ich?<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <div class="faq-body"><p>Nur einen Browser. Taxdoo läuft komplett in der Cloud – nichts installieren, nichts warten.</p></div>
+          </details>
+          <details class="faq-item" data-reveal>
+            <summary>Können mehrere Personen auf den Account zugreifen?<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <div class="faq-body"><p>Ja. Du kannst dein Team und deinen Steuerberater einladen – mit eigenen Zugängen und passenden Rechten.</p></div>
+          </details>
+          <details class="faq-item" data-reveal>
+            <summary>Kann ich mehrere Shops und Marktplätze verbinden?<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <div class="faq-body"><p>Ja, beliebig viele. Über 50 Schnittstellen zu Marktplätzen, Shopsystemen und Payment-Anbietern laufen parallel in einem Account zusammen.</p></div>
+          </details>
+          <details class="faq-item" data-reveal>
+            <summary>Wie läuft das Onboarding ab?<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <div class="faq-body"><p>Persönlich. Ein:e feste:r Ansprechpartner:in begleitet dich durch die Einrichtung, bis alles läuft – inklusive Abstimmung mit deinem Steuerberater.</p></div>
+          </details>
+          <details class="faq-item" data-reveal>
+            <summary>Wie kommen meine Transaktionsdaten zu Taxdoo?<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <div class="faq-body"><p>Automatisch über die API-Schnittstellen deiner Kanäle. Einmal verbunden, fließen alle Verkäufe, Gebühren und Zahlungen fortlaufend in dein Dashboard.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer" data-theme="dark">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <p class="footer-claim">Buchhaltung in Echtzeit<br>für E-Commerce.</p>
+          <p class="footer-contact mono">+49 40 369 4737-0<br>hallo@taxdoo.com</p>
+        </div>
+        <nav class="footer-cols" aria-label="Footer Navigation">
+          <div class="footer-col">
+            <h4 class="mono">Produkt</h4>
+            <a href="#loesung">Buchhaltungssoftware</a>
+            <a href="#features">Schnittstellen</a>
+            <a href="#features">Lohn-Add-on</a>
+            <a href="#preise">Preise</a>
+          </div>
+          <div class="footer-col">
+            <h4 class="mono">Wissen</h4>
+            <a href="#">Blog</a>
+            <a href="#">Whitepaper</a>
+            <a href="#">OSS-Fristen</a>
+            <a href="#faq">FAQ</a>
+          </div>
+          <div class="footer-col">
+            <h4 class="mono">Unternehmen</h4>
+            <a href="#">Über Taxdoo</a>
+            <a href="#">Karriere</a>
+            <a href="#">Presse</a>
+            <a href="#">Kontakt</a>
+          </div>
+          <div class="footer-col">
+            <h4 class="mono">Rechtliches</h4>
+            <a href="#">Impressum</a>
+            <a href="#">Datenschutz</a>
+            <a href="#">AGB</a>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">taxdoo<span>.</span></div>
+      <div class="footer-bottom">
+        <p>© 2026 Taxdoo GmbH</p>
+        <p class="footer-disclaimer">Konzept-Redesign zu Demonstrationszwecken – nicht die offizielle Taxdoo-Website.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="LinkedIn">LI</a>
+          <a href="#" aria-label="YouTube">YT</a>
+          <a href="#" aria-label="X">X</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
